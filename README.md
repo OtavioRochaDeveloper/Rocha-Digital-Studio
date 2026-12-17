@@ -5,6 +5,8 @@
 **Portfólio de Engenharia de Software & Estúdio Digital de Otávio Rocha**  
 *Sites, sistemas web, APIs e automações construídos com arquitetura real.*
 
+**Acesse em produção:** https://rocha-digital-studio-tvnnx.vercel.app
+
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=0B0F19)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Vite 6](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)

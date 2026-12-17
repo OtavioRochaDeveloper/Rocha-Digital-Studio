@@ -4,7 +4,11 @@ import { GITHUB_LINKS } from '../data/links';
 import { ArrowUpRightIcon, GithubIcon } from './Icons';
 
 export function ProcessAuthorSection() {
-  const [photoFailed, setPhotoFailed] = useState(false);
+  const [photoStage, setPhotoStage] = useState<'local' | 'github' | 'fallback'>('local');
+  const photoSrc =
+    photoStage === 'local'
+      ? './otavio-rocha.jpg'
+      : 'https://raw.githubusercontent.com/OtavioRochaDeveloper/Rocha-Digital-Studio/main/public/otavio-rocha.jpg';
 
   return (
     <section id="como-funciona" className="border-t border-[var(--border-subtle)] py-20 lg:py-28">
@@ -54,14 +58,16 @@ export function ProcessAuthorSection() {
         <div className="mt-16 flex flex-col justify-between gap-6 border-t border-[var(--border-subtle)] pt-10 sm:flex-row sm:items-center">
           <div className="flex items-center gap-5">
             <div className="relative flex h-20 w-16 shrink-0 items-center justify-center overflow-hidden rounded-t-full rounded-b-[10px] border border-[var(--border-strong)] bg-[var(--bg-surface)]">
-              {!photoFailed ? (
+              {photoStage !== 'fallback' ? (
                 <img
-                  src="./otavio-rocha.jpg"
+                  src={photoSrc}
                   alt="Foto de Otávio Rocha, engenheiro de software e fundador da Rocha Digital"
                   width={64}
                   height={80}
                   loading="lazy"
-                  onError={() => setPhotoFailed(true)}
+                  onError={() =>
+                    setPhotoStage((prev) => (prev === 'local' ? 'github' : 'fallback'))
+                  }
                   className="h-full w-full object-cover object-top"
                 />
               ) : (
